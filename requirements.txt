@@ -1,2 +1,5 @@
 apify < 3.0.0
 requests[socks] >= 2.31.0
+# crawlee 0.6.x (pulled by apify) breaks on pydantic >= 2.11
+# ("cannot specify both default and default_factory"), so pin below it.
+pydantic >= 2.6, < 2.11
