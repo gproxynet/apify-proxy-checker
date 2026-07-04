@@ -1,0 +1,37 @@
+{
+  "actorSpecification": 1,
+  "name": "proxy-checker",
+  "title": "Proxy Checker & Anonymity Tester",
+  "description": "Bulk-check HTTP/HTTPS/SOCKS4/SOCKS5 proxies: alive, latency, exit IP, country, anonymity level. Paste a list or point it at a URL.",
+  "version": "0.1",
+  "meta": { "templateId": "python-start" },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Checked proxies",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": ["proxy", "alive", "latency_ms", "exit_ip", "country", "anonymity", "protocol"]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "proxy": { "label": "Proxy" },
+              "alive": { "label": "Alive" },
+              "latency_ms": { "label": "Latency (ms)" },
+              "exit_ip": { "label": "Exit IP" },
+              "country": { "label": "Country" },
+              "anonymity": { "label": "Anonymity" },
+              "protocol": { "label": "Protocol" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

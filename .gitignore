@@ -1,0 +1,5 @@
+apify_storage/
+storage/
+__pycache__/
+*.pyc
+.venv/

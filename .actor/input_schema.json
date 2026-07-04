@@ -1,0 +1,55 @@
+{
+  "title": "Proxy Checker input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "proxies": {
+      "title": "Proxies",
+      "type": "array",
+      "description": "Proxies to check, one per line. Formats: host:port, host:port:user:pass, scheme://user:pass@host:port. Scheme defaults to http; use socks5://… for SOCKS.",
+      "editor": "stringList",
+      "prefill": ["1.2.3.4:8080", "socks5://5.6.7.8:1080"]
+    },
+    "proxyListUrl": {
+      "title": "…or proxy list URL",
+      "type": "string",
+      "description": "Fetch the list from a URL instead (one proxy per line). Example: a raw .txt of proxies.",
+      "editor": "textfield"
+    },
+    "testUrl": {
+      "title": "Test URL",
+      "type": "string",
+      "description": "URL fetched through each proxy. Must echo the caller IP + headers (default httpbin).",
+      "editor": "textfield",
+      "default": "https://httpbin.org/get"
+    },
+    "timeout": {
+      "title": "Timeout (seconds)",
+      "type": "integer",
+      "description": "Per-proxy request timeout.",
+      "default": 10,
+      "minimum": 1,
+      "maximum": 60
+    },
+    "concurrency": {
+      "title": "Concurrency",
+      "type": "integer",
+      "description": "How many proxies to check in parallel.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 300
+    },
+    "checkGeo": {
+      "title": "Detect country / city",
+      "type": "boolean",
+      "description": "Look up geolocation of each working proxy's exit IP (one extra request per live proxy).",
+      "default": true
+    },
+    "keepDead": {
+      "title": "Keep dead proxies in output",
+      "type": "boolean",
+      "description": "If off, only working proxies are written to the dataset.",
+      "default": true
+    }
+  }
+}
